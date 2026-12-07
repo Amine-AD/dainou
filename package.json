@@ -1,5 +1,5 @@
 {
-  "name": "start-app",
+  "name": "dainou
   "private": true,
   "type": "module",
   "scripts": {
@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
-    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@phosphor-icons/react": "^2.1.10",
     "@tailwindcss/vite": "^4",
     "@tanstack/react-devtools": "latest",

@@ -14,3 +14,10 @@ todos.json
 
 # typescript
 *.tsbuildinfo
+
+designs
+
+DESIGN_FAMILY.md
+DESIGN_HAND_DRAWN.md
+PROJECT_OVERVIEW.md
+PROJECT_PLAN.md
