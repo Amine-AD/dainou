@@ -143,6 +143,7 @@ export function BookmarkList({
           <button
             type="button"
             onClick={onAdd}
+            aria-label="Add bookmark"
             className="flex h-[38px] shrink-0 items-center gap-1.5 rounded-[10px] bg-primary px-3 text-[12.5px] font-bold text-white shadow-[0_5px_14px_rgba(59,108,246,0.25)] transition hover:brightness-105 active:translate-y-px"
           >
             <Plus size={15} weight="bold" />

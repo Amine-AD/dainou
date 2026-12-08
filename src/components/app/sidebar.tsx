@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react"
+
 import {
   BookmarkSimple,
   GearSix,
@@ -68,9 +70,20 @@ export function Sidebar({
   onSettings,
   onConnect,
 }: SidebarProps) {
+  const [isNarrow, setIsNarrow] = useState(false)
+
+  useEffect(() => {
+    const query = window.matchMedia("(max-width: 900px)")
+    const update = () => setIsNarrow(query.matches)
+    update()
+    query.addEventListener("change", update)
+    return () => query.removeEventListener("change", update)
+  }, [])
+
   return (
     <aside
       aria-label="Navigation"
+      inert={!open && isNarrow}
       className={cn(
         "fixed inset-y-[10px] left-[10px] z-40 flex w-[min(286px,84vw)] flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-[0_24px_60px_rgba(17,17,19,0.18)] transition-transform duration-300 ease-[var(--ease-soft)]",
         "min-[901px]:static min-[901px]:inset-auto min-[901px]:z-auto min-[901px]:w-auto min-[901px]:translate-x-0 min-[901px]:rounded-2xl min-[901px]:shadow-[0_1px_2px_rgba(17,17,19,0.04)]",

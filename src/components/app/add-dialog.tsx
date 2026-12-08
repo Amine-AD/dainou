@@ -48,6 +48,19 @@ export function AddDialog({ categories, onClose, onSave }: AddDialogProps) {
   const closeTimer = useRef<number | null>(null)
 
   useEffect(() => {
+    const previouslyFocused = document.activeElement
+    return () => {
+      if (
+        previouslyFocused instanceof HTMLElement &&
+        previouslyFocused !== document.body &&
+        previouslyFocused.isConnected
+      ) {
+        previouslyFocused.focus()
+      }
+    }
+  }, [])
+
+  useEffect(() => {
     const focusTimer = window.setTimeout(() => urlRef.current?.focus(), 40)
 
     function onKeyDown(event: KeyboardEvent) {

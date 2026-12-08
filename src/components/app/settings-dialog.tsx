@@ -1,4 +1,4 @@
-import { useEffect } from "react"
+import { useEffect, useRef } from "react"
 
 import {
   ArrowSquareOut,
@@ -50,6 +50,58 @@ export function SettingsDialog({
   onExport,
   onImport,
 }: SettingsDialogProps) {
+  const dialogRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const previouslyFocused = document.activeElement
+    const dialog = dialogRef.current
+
+    dialog?.focus()
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Tab" || !dialog) return
+
+      const focusable = Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => element.getClientRects().length > 0)
+
+      if (focusable.length === 0) {
+        event.preventDefault()
+        dialog.focus()
+        return
+      }
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const active = document.activeElement
+      const within = dialog.contains(active)
+
+      if (event.shiftKey) {
+        if (!within || active === first || active === dialog) {
+          event.preventDefault()
+          last.focus()
+        }
+      } else if (!within || active === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+
+    document.addEventListener("keydown", onKeyDown)
+    return () => {
+      document.removeEventListener("keydown", onKeyDown)
+      if (
+        previouslyFocused instanceof HTMLElement &&
+        previouslyFocused !== document.body &&
+        previouslyFocused.isConnected
+      ) {
+        previouslyFocused.focus()
+      }
+    }
+  }, [])
+
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") onClose()
@@ -74,10 +126,12 @@ export function SettingsDialog({
       }}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="settings-title"
-        className="animate-fade-up max-h-[92dvh] w-full max-w-[460px] overflow-y-auto rounded-t-[20px] border border-border bg-card p-5 shadow-[0_30px_80px_rgba(17,17,19,0.28)] min-[600px]:rounded-[18px] min-[600px]:p-6"
+        tabIndex={-1}
+        className="animate-fade-up max-h-[92dvh] w-full max-w-[460px] overflow-y-auto rounded-t-[20px] border border-border bg-card p-5 shadow-[0_30px_80px_rgba(17,17,19,0.28)] outline-none min-[600px]:rounded-[18px] min-[600px]:p-6"
       >
         <div className="flex items-start justify-between gap-3">
           <div>

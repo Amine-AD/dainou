@@ -55,6 +55,7 @@ export function useBookmarks() {
   const [connecting, setConnecting] = useState(false)
 
   const adapterRef = useRef<StorageAdapter>(createLocalStorageAdapter())
+  const localAdapterRef = useRef<StorageAdapter>(createLocalStorageAdapter())
   const fileRef = useRef<BookmarksFile | null>(null)
   const saveChainRef = useRef<Promise<void>>(Promise.resolve())
   const saveSeqRef = useRef(0)
@@ -72,7 +73,16 @@ export function useBookmarks() {
 
       const seq = ++saveSeqRef.current
       const adapter = adapterRef.current
-      const run = saveChainRef.current.then(() => adapter.save(next))
+      const run = saveChainRef.current.then(async () => {
+        if (adapter.kind !== "demo") {
+          try {
+            await localAdapterRef.current.save(next)
+          } catch {
+            // Best-effort local mirror; the Drive save below is authoritative.
+          }
+        }
+        return adapter.save(next)
+      })
       saveChainRef.current = run.catch(() => undefined)
 
       try {

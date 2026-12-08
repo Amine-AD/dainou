@@ -135,6 +135,7 @@ export function App() {
     if (loadState !== "ready") return
     if (visible.length === 0) {
       if (selectedId !== null) setSelectedId(null)
+      setDetailOpen(false)
       return
     }
     if (!selectedId || !visible.some((bookmark) => bookmark.id === selectedId)) {
@@ -314,6 +315,8 @@ export function App() {
         return
       }
 
+      if (addOpen || settingsOpen) return
+
       if (event.metaKey || event.ctrlKey || event.altKey) return
       if (typing) return
 
@@ -351,7 +354,10 @@ export function App() {
 
   return (
     <div className="min-h-dvh bg-background">
-      <main className="mx-auto grid h-dvh grid-cols-1 gap-2.5 p-2.5 min-[901px]:grid-cols-[236px_minmax(320px,378px)_minmax(0,1fr)]">
+      <main
+        inert={addOpen || settingsOpen}
+        className="mx-auto grid h-dvh grid-cols-1 gap-2.5 p-2.5 min-[901px]:grid-cols-[236px_minmax(320px,378px)_minmax(0,1fr)]"
+      >
         <Sidebar
           total={bookmarks.length}
           categories={categoryCounts}
@@ -422,6 +428,7 @@ export function App() {
           )}
         >
           <DetailPane
+            key={selected?.id ?? "empty"}
             bookmark={selected}
             loading={loadState === "loading"}
             categories={CATEGORIES}
